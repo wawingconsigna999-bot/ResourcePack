@@ -1,31 +1,34 @@
-name: Build NEON DASH APK
+
+name: Build NeonAndroid APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Download project
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Set up Java
+      - name: Set up JDK
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: 17
 
-      - name: Build APK
-        uses: gradle/actions/setup-gradle@v4
-
-      - name: Build
-        run: gradle assembleDebug
+      - name: Build Android APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: NEON-DASH-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: NeonAndroid-APK
+          path: app/build/outputs/apk/debug/*.apk
+          
